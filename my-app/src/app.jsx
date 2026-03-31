@@ -1,56 +1,56 @@
 import React from "react";
-import { Link , NavLink} from "react-router-dom";
-import {BrowserRouter, Routes, Route} from react-router-dom;
 import Home from "./component/home.jsx";
 import About from "./component/about.jsx";
 import Contact from "./component/contact.jsx";
 
-function App() {
-  return(
-    <BrowserRouter> 
-      <NavBar>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/contact" element={<Contact />} />
-        </Routes>
-      </NavBar>
-    </BrowserRouter>
-  )
+function Navbar({ currentPage, onChangePage }) {
+  return (
+    <nav>
+      <button
+        type="button"
+        onClick={() => onChangePage("home")}
+        style={{ fontWeight: currentPage === "home" ? "bold" : "normal" }}
+      >
+        Home
+      </button>
+      <button
+        type="button"
+        onClick={() => onChangePage("about")}
+        style={{ fontWeight: currentPage === "about" ? "bold" : "normal" }}
+      >
+        About
+      </button>
+      <button
+        type="button"
+        onClick={() => onChangePage("contact")}
+        style={{ fontWeight: currentPage === "contact" ? "bold" : "normal" }}
+      >
+        Contact
+      </button>
+    </nav>
+  );
 }
-
-// function NavBar()  {
-//   return(
-//     <nav>
-//       <Link to="/">Home</Link>
-//       <Link to="/about">About</Link>
-//       <Link to="/contact">Contact</Link>
-//       <NavLink to='/dashboard'
-//       style={({isActive })} ></NavLink>
-//     </nav>
-//   )
-// }
 
 class App extends React.Component {
   constructor(props) {
     super(props);
-    this.state = { page: "home", count: 0, isLoggedIn: false };
+    this.state = { page: "home", isLoggedIn: false };
   }
 
-  setPage = (p) => this.setState({ page: p });
+  setPage = (page) => {
+    this.setState({ page });
+  };
 
   render() {
+    const { page, isLoggedIn } = this.state;
+
     return (
       <div>
-        <nav>
-          <button onClick={() => this.setPage("home")}>Home</button>
-          <button onClick={() => this.setPage("about")}>About</button>
-          <button onClick={() => this.setPage("contact")}>Contact</button>
-        </nav>
+        <Navbar currentPage={page} onChangePage={this.setPage} />
 
-        {this.state.page === "home" && <Home isLoggedIn={this.state.isLoggedIn} />}
-        {this.state.page === "about" && <About />}
-        {this.state.page === "contact" && <Contact />}
+        {page === "home" && <Home isLoggedIn={isLoggedIn} />}
+        {page === "about" && <About />}
+        {page === "contact" && <Contact />}
       </div>
     );
   }
