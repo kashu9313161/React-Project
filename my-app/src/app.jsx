@@ -1,35 +1,56 @@
 import React from "react";
+import { Link , NavLink} from "react-router-dom";
+import {BrowserRouter, Routes, Route} from react-router-dom;
 import Home from "./component/home.jsx";
 import About from "./component/about.jsx";
 import Contact from "./component/contact.jsx";
 
+function App() {
+  return(
+    <BrowserRouter> 
+      <NavBar>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
+        </Routes>
+      </NavBar>
+    </BrowserRouter>
+  )
+}
+
+// function NavBar()  {
+//   return(
+//     <nav>
+//       <Link to="/">Home</Link>
+//       <Link to="/about">About</Link>
+//       <Link to="/contact">Contact</Link>
+//       <NavLink to='/dashboard'
+//       style={({isActive })} ></NavLink>
+//     </nav>
+//   )
+// }
+
 class App extends React.Component {
   constructor(props) {
     super(props);
-    this.state = { count: 0 };
-    console.log("constructor phase");
+    this.state = { page: "home", count: 0, isLoggedIn: false };
   }
 
-  componentDidMount() {
-    console.log("componentDidMount phase");
-  }
+  setPage = (p) => this.setState({ page: p });
 
   render() {
     return (
       <div>
         <nav>
-          <a href="#home">Home</a> | <a href="#about">About</a> | <a href="#contact">Contact</a>
+          <button onClick={() => this.setPage("home")}>Home</button>
+          <button onClick={() => this.setPage("about")}>About</button>
+          <button onClick={() => this.setPage("contact")}>Contact</button>
         </nav>
 
-        <Home />
-        <About />
-        <Contact />
-
-        <h1>App Component</h1>
-        <p>Count: {this.state.count}</p>
-        <button onClick={() => this.setState(prev => ({ count: prev.count + 1 }))}>
-          Increment Count
-        </button>
+        {this.state.page === "home" && <Home isLoggedIn={this.state.isLoggedIn} />}
+        {this.state.page === "about" && <About />}
+        {this.state.page === "contact" && <Contact />}
       </div>
     );
   }
